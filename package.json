@@ -1,6 +1,6 @@
 {
   "name": "dsh-session-todos",
-  "version": "0.8.3",
+  "version": "0.8.4",
   "description": "Per-session todo checkboxes in the workspace sidebar plus a dedicated Todo page that groups sessions as in progress, to do, and done.",
   "type": "module",
   "main": "index.js",
@@ -32,7 +32,7 @@
     "sidebar"
   ],
   "engines": {
-    "dsh": ">=0.2.2-rc.1 <0.3.0"
+    "dsh": ">=0.2.2-rc.1 <0.4.0"
   },
   "scripts": {
     "pretest": "node --check index.js && node --check client.js",

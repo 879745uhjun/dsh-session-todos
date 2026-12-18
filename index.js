@@ -982,10 +982,10 @@ export function apply(ctx) {
   // still get the file-backed tool without an HTTP route.
   ctx.inject(['webServer'], (scope) => {
     scope.effect(() => {
-      const removeTodos = scope.webServer.register({ kind: 'exact', path: ROUTE, handler: createRouteHandler(store, log) })
-      const removeSettings = scope.webServer.register({ kind: 'exact', path: SETTINGS_ROUTE, handler: createSettingsHandler(store, log) })
-      const removeHealth = scope.webServer.register({ kind: 'exact', path: HEALTH_ROUTE, handler: createHealthHandler(store, () => toolRegistered) })
-      const removeEvents = scope.webServer.register({ kind: 'exact', path: EVENTS_ROUTE, handler: events.attach })
+      const removeTodos = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: ROUTE, handler: createRouteHandler(store, log) })
+      const removeSettings = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: SETTINGS_ROUTE, handler: createSettingsHandler(store, log) })
+      const removeHealth = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: HEALTH_ROUTE, handler: createHealthHandler(store, () => toolRegistered) })
+      const removeEvents = scope.webServer.register({ kind: 'exact', auth: 'anonymous', path: EVENTS_ROUTE, handler: events.attach })
       return () => {
         removeEvents()
         removeHealth()
